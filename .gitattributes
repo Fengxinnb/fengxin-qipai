@@ -1,0 +1,10 @@
+# 所有文本文件在仓库里保持 LF，避免 Windows 检出时 CRLF 弄坏 shell 脚本
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ipa binary
+*.p12 binary
+*.mobileprovision binary
+*.zip binary
+*.icns binary
+*.car binary

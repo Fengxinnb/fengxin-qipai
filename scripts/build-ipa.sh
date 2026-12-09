@@ -40,6 +40,9 @@ COMMON_SETTINGS=(
 
 if [ -n "${BUILD_CERTIFICATE_BASE64:-}" ]; then
   echo "=== 签名构建（手动签名） ==="
+  : "${TEAM_ID:?缺少 TEAM_ID secret}"
+  PROFILE_SPEC="${PROVISIONING_PROFILE_SPECIFIER:-${PROFILE_UUID:-}}"
+  : "${PROFILE_SPEC:?缺少 PROVISIONING_PROFILE_SPECIFIER（可用 install-signing.sh 打印的 UUID）}"
   IDENTITY="${CODE_SIGN_IDENTITY:-}"
   if [ -z "$IDENTITY" ]; then
     IDENTITY="$(security find-identity -v -p codesigning build.keychain | grep -m1 -o '"[^"]*"' | tr -d '"' || true)"
@@ -51,7 +54,7 @@ if [ -n "${BUILD_CERTIFICATE_BASE64:-}" ]; then
     CODE_SIGN_STYLE=Manual \
     DEVELOPMENT_TEAM="$TEAM_ID" \
     CODE_SIGN_IDENTITY="$IDENTITY" \
-    PROVISIONING_PROFILE_SPECIFIER="$PROVISIONING_PROFILE_SPECIFIER" \
+    PROVISIONING_PROFILE_SPECIFIER="$PROFILE_SPEC" \
     PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
     | tee "$OUT/logs/xcodebuild-archive.log"
   APP="$(find "$OUT/Fengxin.xcarchive/Products/Applications" -maxdepth 1 -name '*.app' | head -1)"

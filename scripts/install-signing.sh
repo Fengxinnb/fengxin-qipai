@@ -17,8 +17,8 @@ KEYCHAIN_PASSWORD="${KEYCHAIN_PASSWORD:-ci_keychain_password}"
 CERT="$RUNNER_TEMP/build_certificate.p12"
 PROFILE="$RUNNER_TEMP/profile.mobileprovision"
 
-echo "$BUILD_CERTIFICATE_BASE64" | base64 --decode > "$CERT"
-echo "$PROVISIONING_PROFILE_BASE64" | base64 --decode > "$PROFILE"
+echo "$BUILD_CERTIFICATE_BASE64" | base64 -d > "$CERT"
+echo "$PROVISIONING_PROFILE_BASE64" | base64 -d > "$PROFILE"
 
 security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
 security set-keychain-settings -lut 21600 build.keychain
@@ -31,8 +31,10 @@ security find-identity -v -p codesigning build.keychain | head -5
 
 mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
 cp "$PROFILE" "$HOME/Library/MobileDevice/Provisioning Profiles/"
-PROFILE_UUID="$(security cms -D -i "$PROFILE" | plutil -extract UUID raw -)"
-PROFILE_NAME="$(security cms -D -i "$PROFILE" | plutil -extract Name raw -)"
+PROFILE_PLIST="$RUNNER_TEMP/profile_decoded.plist"
+security cms -D -i "$PROFILE" > "$PROFILE_PLIST"
+PROFILE_UUID="$(plutil -extract UUID raw -o - "$PROFILE_PLIST")"
+PROFILE_NAME="$(plutil -extract Name raw -o - "$PROFILE_PLIST")"
 echo "[sign] profile UUID=$PROFILE_UUID  Name=$PROFILE_NAME"
 if [ -n "${GITHUB_ENV:-}" ]; then
   echo "PROFILE_UUID=$PROFILE_UUID" >> "$GITHUB_ENV"
