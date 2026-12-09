@@ -1,0 +1,19 @@
+# 构建产物
+/out/
+/build/
+/DerivedData/
+*.xcarchive
+*.ipa
+
+# CI 拉取的引擎（918MB，不进仓库）
+/runtime/frameworks/cocos2d-x/
+
+# macOS / Xcode 用户态
+.DS_Store
+xcuserdata/
+*.xcuserstate
+
+# 签名文件绝不能进仓库
+*.p12
+*.mobileprovision
+!docs/*.example

@@ -1,0 +1,1 @@
+window._CCSettings={platform:"ios",groupList:["default"],collisionMatrix:[[true]],hasResourcesBundle:true,hasStartSceneBundle:false,remoteBundles:[],subpackages:[],launchScene:"db://assets/Scene/Main.fire",orientation:"",server:"",jsList:["assets/Script/lib/crypto-js.js","assets/Script/lib/eventsource.min.js","assets/Script/lib/fairygui.js","assets/Script/lib/jsencrypt.js"]};

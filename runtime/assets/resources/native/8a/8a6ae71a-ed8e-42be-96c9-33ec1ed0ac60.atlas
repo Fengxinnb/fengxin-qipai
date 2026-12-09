@@ -1,0 +1,55 @@
+
+zhajinhua.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+aaa
+  rotate: false
+  xy: 804, 340
+  size: 187, 157
+  orig: 189, 159
+  offset: 1, 1
+  index: -1
+bg
+  rotate: true
+  xy: 2, 97
+  size: 400, 601
+  orig: 402, 603
+  offset: 1, 1
+  index: -1
+cm1
+  rotate: true
+  xy: 894, 223
+  size: 115, 110
+  orig: 117, 112
+  offset: 1, 1
+  index: -1
+cm2
+  rotate: true
+  xy: 605, 282
+  size: 215, 197
+  orig: 219, 201
+  offset: 2, 2
+  index: -1
+jinbi
+  rotate: false
+  xy: 605, 99
+  size: 190, 181
+  orig: 192, 183
+  offset: 1, 1
+  index: -1
+zhadan1
+  rotate: false
+  xy: 605, 2
+  size: 102, 95
+  orig: 105, 101
+  offset: 2, 1
+  index: -1
+zi
+  rotate: true
+  xy: 797, 32
+  size: 248, 95
+  orig: 250, 96
+  offset: 1, 1
+  index: -1

@@ -1,0 +1,69 @@
+
+dezhoupuke.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bg
+  rotate: true
+  xy: 2, 66
+  size: 400, 603
+  orig: 402, 605
+  offset: 1, 1
+  index: -1
+chouma
+  rotate: true
+  xy: 697, 195
+  size: 145, 165
+  orig: 147, 175
+  offset: 1, 9
+  index: -1
+guang111
+  rotate: false
+  xy: 607, 2
+  size: 169, 166
+  orig: 203, 172
+  offset: 18, 6
+  index: -1
+huangguan
+  rotate: true
+  xy: 778, 53
+  size: 140, 142
+  orig: 142, 144
+  offset: 1, 1
+  index: -1
+puke1
+  rotate: false
+  xy: 864, 270
+  size: 107, 70
+  orig: 110, 72
+  offset: 2, 1
+  index: -1
+puke2
+  rotate: false
+  xy: 697, 173
+  size: 31, 20
+  orig: 33, 22
+  offset: 1, 1
+  index: -1
+puke3
+  rotate: false
+  xy: 730, 180
+  size: 22, 13
+  orig: 24, 15
+  offset: 1, 1
+  index: -1
+pukedui
+  rotate: true
+  xy: 697, 342
+  size: 124, 212
+  orig: 126, 214
+  offset: 1, 1
+  index: -1
+zi
+  rotate: true
+  xy: 607, 170
+  size: 296, 88
+  orig: 298, 89
+  offset: 1, 1
+  index: -1
