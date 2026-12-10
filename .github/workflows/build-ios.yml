@@ -79,3 +79,23 @@ jobs:
             out/manifest.plist
             out/logs/*.log
           if-no-files-found: warn
+
+      - name: Publish IPA to Releases
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          if ! ls out/*.ipa >/dev/null 2>&1; then
+            echo "没有生成 IPA（构建失败或未产出），跳过发布"
+            exit 0
+          fi
+          TAG="ios-${VERSION}-${BUILD_NUMBER}"
+          TITLE="封心棋牌 iOS ${VERSION} (${BUILD_NUMBER})"
+          NOTES="自动构建产物。未签名包可用 Windows Sideloadly + 免费 Apple ID 自签安装；企业签包直接 OTA 安装。"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/*.ipa --clobber
+          else
+            gh release create "$TAG" out/*.ipa --title "$TITLE" --notes "$NOTES"
+          fi
+          gh release view "$TAG" --json url -q .url
