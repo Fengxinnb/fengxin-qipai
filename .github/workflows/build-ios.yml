@@ -41,7 +41,7 @@ env:
 jobs:
   build:
     name: build-ipa
-    runs-on: macos-14        # 如遇 Xcode 不兼容可改 macos-13（Xcode 14.3）
+    runs-on: macos-15-intel   # 实测本账号 macos-14 不可用（arm64 配置不支持）、macos-13 无 runner；macos-15-intel/macos-15/macos-26 可用
     timeout-minutes: 120
     steps:
       - name: Checkout
