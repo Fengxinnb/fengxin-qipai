@@ -19,7 +19,7 @@ on:
       - '.github/workflows/build-ios.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   VERSION: ${{ inputs.version || '1.0.10' }}
