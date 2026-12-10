@@ -33,9 +33,13 @@ COMMON_SETTINGS=(
   -scheme "$SCHEME"
   -configuration Release
   -sdk iphoneos
+  -destination 'generic/platform=iOS'
+  -destination-timeout 60
   IPHONEOS_DEPLOYMENT_TARGET=12.0
   ARCHS=arm64
   ENABLE_BITCODE=NO
+  ENABLE_USER_SCRIPT_SANDBOXING=NO
+  SWIFT_VERSION=5.0
 )
 
 if [ -n "${BUILD_CERTIFICATE_BASE64:-}" ]; then
@@ -67,6 +71,8 @@ else
   xcodebuild "${COMMON_SETTINGS[@]}" \
     -derivedDataPath "$OUT/dd" \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+    EXPANDED_CODE_SIGN_IDENTITY="" PROVISIONING_PROFILE_SPECIFIER="" \
+    ENABLE_USER_SCRIPT_SANDBOXING=NO \
     build | tee "$OUT/logs/xcodebuild-unsigned.log"
   APP="$(find "$OUT/dd/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' | head -1)"
   [ -n "$APP" ] || { echo "未找到 .app"; exit 1; }
